@@ -4,6 +4,9 @@
   "description": "AI-powered web scraper and article summarizer built with Next.js, Mozilla Readability, and Google Gemini.",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

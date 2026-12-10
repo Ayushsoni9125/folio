@@ -39,7 +39,12 @@ export default function HomePage() {
       try {
         data = await response.json();
       } catch {
-        throw new Error("Received an invalid response from the server.");
+        if (response.status === 504) {
+          throw new Error("The server timed out while processing this webpage. Please try again.");
+        }
+        throw new Error(
+          `Server returned an unexpected response (HTTP ${response.status}).`
+        );
       }
 
       if (!response.ok || !data?.success) {
