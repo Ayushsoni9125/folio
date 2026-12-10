@@ -160,6 +160,13 @@ export async function POST(request) {
       return errorResponse(error.statusCode, error.code, error.message);
     }
 
+    console.error(
+      "[summarize] Unexpected error:",
+      error?.name || "Error",
+      error?.code || "",
+      error?.message || ""
+    );
+
     return errorResponse(
       500,
       "INTERNAL_ERROR",
